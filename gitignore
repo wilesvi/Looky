@@ -1,7 +1,0 @@
-*.log
-config*.json
-backup-*.json
-bloat-backup.json
-wallpaper.png
-Thumbs.db
-.vscode/
