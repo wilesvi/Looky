@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2
+- Smoother page transitions: longer, softer easing, tighter stagger, matched exit timing.
+- New separate animation options: Slide sideways, Blur transition, Bouncy settle, Slower animations (alongside Fade, Slide, Zoom and Staggered rows).
+
+## 1.2.1
+- Turning on Fade, Slide or Zoom now also turns on Page animations and plays a preview.
+- Sidebar text slightly smaller so long names are not cut off.
+
 ## 1.2.0
 - Restore point button (Performance & Fixes) and a first-run offer to create one.
 - Preview what Debloat will change, without changing anything.

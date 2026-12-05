@@ -73,7 +73,7 @@ public class Win {
 
 try { [Win]::SetProcessDPIAware() | Out-Null } catch { }
 # ---------- config + live taskbar effect ----------
-$Conf = @{ Style = 'Default Windows'; Tint = '000000'; Opacity = 120; Page = 0; Glow = $true; Theme = 'Midnight'; Shadows = $true; Anim = $true; Scale = 1.0; Wallpaper = 'None'; GlowShift = $true; WallPath = ''; WallDim = 0.55; CAccent = '4CC2FF'; CAcc2 = 'B14CFF'; CBg1 = '141626'; CBg2 = '1E1230'; PgFade = $true; PgSlide = $true; PgZoom = $false; PgStagger = $true; Clock = $true; Clock24 = $true; AutoTrim = $true; PauseMin = $true; BulkKill = $false; RPAsked = $false }
+$Conf = @{ Style = 'Default Windows'; Tint = '000000'; Opacity = 120; Page = 0; Glow = $true; Theme = 'Midnight'; Shadows = $true; Anim = $true; Scale = 1.0; Wallpaper = 'None'; GlowShift = $true; WallPath = ''; WallDim = 0.55; CAccent = '4CC2FF'; CAcc2 = 'B14CFF'; CBg1 = '141626'; CBg2 = '1E1230'; PgFade = $true; PgSlide = $true; PgZoom = $false; PgStagger = $true; Clock = $true; Clock24 = $true; AutoTrim = $true; PauseMin = $true; BulkKill = $false; RPAsked = $false; PgSide = $false; PgBlur = $false; PgBounce = $false; PgSlow = $false }
 if (Test-Path $CfgFile) { (Get-Content $CfgFile -Raw | ConvertFrom-Json).psobject.Properties | ForEach-Object { $Conf[$_.Name] = $_.Value } }
 function Save-Conf { if ($script:NoSave) { return }; $Conf | ConvertTo-Json | Set-Content $CfgFile }
 $Themes = [ordered]@{ 'Liquid Glass Lite' = @('8FD3FF','D4A5FF','0B1A33','1D0F3A'); 'Midnight' = @('1FB6FF','A64CFF','0E1030','1F0B3D'); 'Ocean' = @('0FE6CC','3A7BFF','06202E','0B2A4A'); 'Rose' = @('FF3D7F','C23CFF','2E0F22','320D3A'); 'Emerald' = @('34F27A','0FD9C2','07261A','06322E'); 'Sunset' = @('FF7A1F','FF3D7F','331408','35101F'); 'Graphite' = @('9AA0B4','6C728A','1A1A1A','262626') }
@@ -94,7 +94,7 @@ function Apply-Style {
         default               { [Win]::Taskbar(0, 0) }
     }
 }
-$LookyVer = '1.2.0'; $LookyRepo = 'wilesvi/Looky'
+$LookyVer = '1.2.2'; $LookyRepo = 'wilesvi/Looky'
 $BulkProcs = @('ms-teams','Teams','Widgets','WidgetService','PhoneExperienceHost','YourPhone','GameBar','GameBarFTServer','Copilot','Cortana','FeedbackHub','HxOutlook','Skype','SkypeApp','CCXProcess','CCLibrary','AdobeIPCBroker','AdobeCollabSync','AcrobatNotification','jusched','MicrosoftEdgeUpdate','EdgeUpdate','GoogleUpdate')
 function Stop-Bulk { $n = 0; foreach ($p in @(Get-Process -Name $BulkProcs -ErrorAction SilentlyContinue)) { try { $p.Kill(); $n++ } catch { } }; $n }
 if ($ApplyLive) {
@@ -486,10 +486,10 @@ $xamlText = @'
    <Button x:Name="BtnUndo" Grid.Column="3" Content="Undo" ToolTip="Ctrl+Z" Style="{StaticResource Bt}"/>
   </Grid>
   <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
-   <Border x:Name="SideP" Margin="12,0,6,4" CornerRadius="22" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="10,12"><DockPanel><StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,16"><Image x:Name="BrandLogo" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/><StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="Looky" FontSize="24" FontWeight="Bold" Foreground="White"/><TextBlock Text="Windows customiser" FontWeight="SemiBold" FontSize="11" Foreground="#4CC2FF"/></StackPanel></StackPanel><ListBox x:Name="Nav" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14" ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/></DockPanel></Border>
+   <Border x:Name="SideP" Margin="12,0,6,4" CornerRadius="22" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="10,12"><DockPanel><StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,16"><Image x:Name="BrandLogo" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/><StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="Looky" FontSize="24" FontWeight="Bold" Foreground="White"/><TextBlock Text="Windows customiser" FontWeight="SemiBold" FontSize="11" Foreground="#4CC2FF"/></StackPanel></StackPanel><ListBox x:Name="Nav" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/></DockPanel></Border>
    <ScrollViewer x:Name="Scroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Stack" Margin="10,0,20,10"/></ScrollViewer>
   </Grid>
-  <Border x:Name="StatusBar" Grid.Row="2" Background="#33000000" CornerRadius="16" Margin="14,4,14,14" Padding="18,10"><Grid><TextBlock x:Name="Status" FontSize="13" Foreground="#F2F2F2" Text="Ready." TextTrimming="CharacterEllipsis" Margin="0,0,270,0"/><TextBlock x:Name="Clock" FontSize="12" Foreground="#E6FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,110,0"/><TextBlock Text="Looky v1.2.0" FontWeight="SemiBold" FontSize="12" Foreground="#4CC2FF" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+  <Border x:Name="StatusBar" Grid.Row="2" Background="#33000000" CornerRadius="16" Margin="14,4,14,14" Padding="18,10"><Grid><TextBlock x:Name="Status" FontSize="13" Foreground="#F2F2F2" Text="Ready." TextTrimming="CharacterEllipsis" Margin="0,0,270,0"/><TextBlock x:Name="Clock" FontSize="12" Foreground="#E6FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,110,0"/><TextBlock Text="Looky v1.2.2" FontWeight="SemiBold" FontSize="12" Foreground="#4CC2FF" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
  </Grid>
 </Window>
 '@
@@ -710,6 +710,10 @@ $Desc['Remove preinstalled apps'] = 'Uninstalls Bing News/Weather, Clipchamp, So
 $Desc['Fade animation'] = 'Pages fade in and out when you switch tabs.'
 $Desc['Slide animation'] = 'Pages slide up or down a little when you switch tabs (the page turn).'
 $Desc['Zoom animation'] = 'Pages zoom in softly when you switch tabs.'
+$Desc['Slide sideways'] = 'Pages slide in from the side instead of up and down.'
+$Desc['Blur transition'] = 'Pages come into focus from a soft blur. Looks great, uses a bit more GPU.'
+$Desc['Bouncy settle'] = 'Slides and zooms overshoot slightly and settle, like a spring.'
+$Desc['Slower animations'] = 'Makes every page animation about 1.7x longer and more relaxed.'
 $Desc['Staggered rows'] = 'Rows appear one after another instead of all at once.'
 $Desc['Show clock'] = 'Shows a live clock in the bottom bar.'
 $Desc['24-hour clock'] = 'Switches the clock between 24-hour and AM/PM.'
@@ -1085,18 +1089,22 @@ $ShCb = New-C CheckBox @{ Style = $w.Resources['Tg']; IsChecked = ($Conf.Shadows
 $ShCb.Add_Click({ $Conf.Shadows = [bool]$ShCb.IsChecked; Save-Conf; Apply-Shadows; Status "Shadows: $(if ($Conf.Shadows) { 'on' } else { 'off (faster on older PCs)' })" })
 $Pages[$SE] += New-Row 'Drop shadows' $ShCb 'shadows depth effects look performance'
 $AnCb = New-C CheckBox @{ Style = $w.Resources['Tg']; IsChecked = ($Conf.Anim -ne $false) }
-$AnCb.Add_Click({ $Conf.Anim = [bool]$AnCb.IsChecked; Save-Conf; Status "Page animations: $(if ($Conf.Anim) { 'on' } else { 'off (faster on older PCs)' })" })
+$AnCb.Add_Click({ $Conf.Anim = [bool]$AnCb.IsChecked; Save-Conf; if ($Conf.Anim -and -not $Search.Text) { Show-Page $Nav.SelectedIndex }; Status "Page animations: $(if ($Conf.Anim) { 'on' } else { 'off (faster on older PCs)' })" })
 $Pages[$SE] += New-Row 'Page animations' $AnCb 'animation motion slide fade performance'
 function Add-Opt($page, $title, $key, $def, $kw, $after) {
     $cbx = New-C CheckBox @{ Style = $w.Resources['Tg']; Tag = @($title, $key, $after); IsChecked = $(if ($def) { $Conf[$key] -ne $false } else { $Conf[$key] -eq $true }) }
-    $cbx.Add_Click({ param($s2, $e2) $Conf[$s2.Tag[1]] = [bool]$s2.IsChecked; Save-Later; Status "$($s2.Tag[0]): $(if ($s2.IsChecked) { 'on' } else { 'off' })"; if ($s2.Tag[2]) { & $s2.Tag[2] } })
+    $cbx.Add_Click({ param($s2, $e2) $Conf[$s2.Tag[1]] = [bool]$s2.IsChecked; Save-Later; Status "$($s2.Tag[0]): $(if ($s2.IsChecked) { 'on' } else { 'off' })"; if ($s2.Tag[2]) { & $s2.Tag[2] $s2 } })
     $Pages[$page] += New-Row $title $cbx $kw
 }
-$demo = { if (-not $Search.Text) { Show-Page $Nav.SelectedIndex } }
+$demo = { param($c) if ($c.IsChecked -and $Conf.Anim -eq $false) { $Conf.Anim = $true; $AnCb.IsChecked = $true; Save-Later }; if (-not $Search.Text) { Show-Page $Nav.SelectedIndex } }
 Add-Opt $SE 'Fade animation' 'PgFade' $true 'fade animation page transition opacity' $demo
 Add-Opt $SE 'Slide animation' 'PgSlide' $true 'slide page turn animation transition motion' $demo
 Add-Opt $SE 'Zoom animation' 'PgZoom' $false 'zoom scale animation page transition' $demo
+Add-Opt $SE 'Slide sideways' 'PgSide' $false 'slide sideways horizontal left right page animation transition' $demo
+Add-Opt $SE 'Blur transition' 'PgBlur' $false 'blur focus page animation transition' $demo
+Add-Opt $SE 'Bouncy settle' 'PgBounce' $false 'bounce overshoot spring elastic animation' $demo
 Add-Opt $SE 'Staggered rows' 'PgStagger' $true 'stagger cascade rows animation delay' $demo
+Add-Opt $SE 'Slower animations' 'PgSlow' $false 'slow smooth relaxed animation speed duration' $demo
 Add-Opt $SE 'Show clock' 'Clock' $true 'clock time date bottom bar' { Update-Clock }
 Add-Opt $SE '24-hour clock' 'Clock24' $true 'clock 24 hour am pm time format' { Update-Clock }
 $Pages[$SE] += New-Row 'Check for updates' (New-Btn 'Check' $null {
@@ -1117,7 +1125,7 @@ function Make-RestorePoint {
 $ScSl = New-C Slider @{ Width = 200; Minimum = 0.8; Maximum = 1.4; Value = [double]$Conf.Scale }
 $ScSl.Add_ValueChanged({ if ($script:Ready) { $Conf.Scale = [math]::Round($ScSl.Value, 2); Scale-Later; Save-Later; Status "Interface size $([int]($Conf.Scale * 100))%" } })
 $Pages[$SE] += New-Row 'Interface size' $ScSl 'scale zoom size text bigger smaller dpi'
-$Pages[$SE] += New-Row 'Reset appearance to defaults (restarts the app)' (New-Btn 'Reset' $null { $Conf.Theme = 'Midnight'; $Conf.Shadows = $true; $Conf.Anim = $true; $Conf.Scale = 1.0; $Conf.Glow = $true; $Conf.Wallpaper = 'None'; $Conf.PgFade = $true; $Conf.PgSlide = $true; $Conf.PgZoom = $false; $Conf.PgStagger = $true; Relaunch-App }) 'reset default restore appearance'
+$Pages[$SE] += New-Row 'Reset appearance to defaults (restarts the app)' (New-Btn 'Reset' $null { $Conf.Theme = 'Midnight'; $Conf.Shadows = $true; $Conf.Anim = $true; $Conf.Scale = 1.0; $Conf.Glow = $true; $Conf.Wallpaper = 'None'; $Conf.PgFade = $true; $Conf.PgSlide = $true; $Conf.PgZoom = $false; $Conf.PgStagger = $true; $Conf.PgSide = $false; $Conf.PgBlur = $false; $Conf.PgBounce = $false; $Conf.PgSlow = $false; Relaunch-App }) 'reset default restore appearance'
 
 # --- performance & fixes page
 function Get-SelfMB { [int]([Diagnostics.Process]::GetCurrentProcess().WorkingSet64 / 1MB) }
@@ -1308,27 +1316,37 @@ $script:NavDir = 1; $script:LastNav = -1
 $script:EzQ = New-Object Windows.Media.Animation.QuinticEase -Property @{ EasingMode = 'EaseOut' }
 $script:EzC = New-Object Windows.Media.Animation.CubicEase -Property @{ EasingMode = 'EaseOut' }
 $script:EzIn = New-Object Windows.Media.Animation.CubicEase -Property @{ EasingMode = 'EaseIn' }
-function Page-Anim { ($Conf.Anim -ne $false) -and ($Conf.PgFade -ne $false -or $Conf.PgSlide -ne $false -or $Conf.PgZoom -eq $true) }
-function Mk-Anim($from, $to, $ms, $begin, $ease) { New-Object Windows.Media.Animation.DoubleAnimation -Property @{ From = [double]$from; To = [double]$to; Duration = [TimeSpan]::FromMilliseconds($ms); BeginTime = [TimeSpan]::FromMilliseconds($begin); EasingFunction = $ease } }
+$script:EzB = New-Object Windows.Media.Animation.BackEase -Property @{ EasingMode = 'EaseOut'; Amplitude = 0.35 }
+$StackBlur = New-Object Windows.Media.Effects.BlurEffect -Property @{ Radius = 0 }
+$script:BlurT = New-Object Windows.Threading.DispatcherTimer; $script:BlurT.Interval = [TimeSpan]::FromMilliseconds(1400)
+$script:BlurT.Add_Tick({ $script:BlurT.Stop(); $Stack.Effect = $null })
+function Page-Anim { ($Conf.Anim -ne $false) -and ($Conf.PgFade -ne $false -or $Conf.PgSlide -ne $false -or $Conf.PgSide -eq $true -or $Conf.PgZoom -eq $true -or $Conf.PgBlur -eq $true) }
+function Spd { if ($Conf.PgSlow -eq $true) { 1.7 } else { 1.0 } }
+function Pick-Ease($e) { if ($Conf.PgBounce -eq $true) { $script:EzB } else { $e } }
+function Mk-Anim($from, $to, $ms, $begin, $ease) { $k = Spd; New-Object Windows.Media.Animation.DoubleAnimation -Property @{ From = [double]$from; To = [double]$to; Duration = [TimeSpan]::FromMilliseconds($ms * $k); BeginTime = [TimeSpan]::FromMilliseconds($begin * $k); EasingFunction = $ease } }
 function Reset-Stack {
     $Stack.BeginAnimation([Windows.UIElement]::OpacityProperty, $null); $Stack.Opacity = 1
     foreach ($p in 'XProperty','YProperty') { $StackT.BeginAnimation([Windows.Media.TranslateTransform]::$p, $null) }; $StackT.X = 0; $StackT.Y = 0
     foreach ($p in 'ScaleXProperty','ScaleYProperty') { $StackS.BeginAnimation([Windows.Media.ScaleTransform]::$p, $null) }; $StackS.ScaleX = 1; $StackS.ScaleY = 1
+    $StackBlur.BeginAnimation([Windows.Media.Effects.BlurEffect]::RadiusProperty, $null); $StackBlur.Radius = 0; $script:BlurT.Stop(); $Stack.Effect = $null
 }
 function Animate-In($el, $i) {
-    $dir = $script:NavDir; $tt = $el.RenderTransform; $d = $(if ($Conf.PgStagger -ne $false) { 24 * $i } else { 0 })
-    $el.BeginAnimation([Windows.UIElement]::OpacityProperty, $null); $tt.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, $null); $tt.X = 0; $tt.Y = 0; $el.Opacity = 1
-    if ($Conf.PgFade -ne $false) { $el.Opacity = 0; $el.BeginAnimation([Windows.UIElement]::OpacityProperty, (Mk-Anim 0 1 380 $d $script:EzC)) }
-    if ($Conf.PgSlide -ne $false) { $tt.Y = 18.0 * $dir; $tt.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, (Mk-Anim (18.0 * $dir) 0 520 $d $script:EzQ)) }
+    $dir = $script:NavDir; $tt = $el.RenderTransform; $d = $(if ($Conf.PgStagger -ne $false) { 20 * $i } else { 0 })
+    $el.BeginAnimation([Windows.UIElement]::OpacityProperty, $null)
+    foreach ($p in 'XProperty','YProperty') { $tt.BeginAnimation([Windows.Media.TranslateTransform]::$p, $null) }; $tt.X = 0; $tt.Y = 0; $el.Opacity = 1
+    if ($Conf.PgFade -ne $false) { $el.Opacity = 0; $el.BeginAnimation([Windows.UIElement]::OpacityProperty, (Mk-Anim 0 1 460 $d $script:EzC)) }
+    if ($Conf.PgSlide -ne $false) { $tt.Y = 24.0 * $dir; $tt.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, (Mk-Anim (24.0 * $dir) 0 680 $d (Pick-Ease $script:EzQ))) }
+    if ($Conf.PgSide -eq $true) { $tt.X = 40.0 * $dir; $tt.BeginAnimation([Windows.Media.TranslateTransform]::XProperty, (Mk-Anim (40.0 * $dir) 0 680 $d (Pick-Ease $script:EzQ))) }
 }
 function Animate-Stack {
     if (-not (Page-Anim)) { return }
-    $n = 0; foreach ($c in $Stack.Children) { if ($c.RenderTransform -is [Windows.Media.TranslateTransform]) { Animate-In $c ([Math]::Min($n, 9)) }; $n++ }
-    if ($Conf.PgZoom -eq $true) { $StackS.ScaleX = 0.96; $StackS.ScaleY = 0.96; foreach ($p in 'ScaleXProperty','ScaleYProperty') { $StackS.BeginAnimation([Windows.Media.ScaleTransform]::$p, (Mk-Anim 0.96 1.0 560 0 $script:EzQ)) } }
+    $n = 0; foreach ($c in $Stack.Children) { if ($c.RenderTransform -is [Windows.Media.TranslateTransform]) { Animate-In $c ([Math]::Min($n, 11)) }; $n++ }
+    if ($Conf.PgZoom -eq $true) { $StackS.ScaleX = 0.95; $StackS.ScaleY = 0.95; foreach ($p in 'ScaleXProperty','ScaleYProperty') { $StackS.BeginAnimation([Windows.Media.ScaleTransform]::$p, (Mk-Anim 0.95 1.0 720 0 (Pick-Ease $script:EzQ))) } }
+    if ($Conf.PgBlur -eq $true) { $StackBlur.Radius = 10; $Stack.Effect = $StackBlur; $StackBlur.BeginAnimation([Windows.Media.Effects.BlurEffect]::RadiusProperty, (Mk-Anim 10 0 560 0 $script:EzC)); $script:BlurT.Stop(); $script:BlurT.Start() }
 }
 # one timer drives the page swap, so spamming tabs can never stack up half-finished swaps: clicks during a swap just change which page gets built
 $script:NavBusy = $false
-$script:NavT = New-Object Windows.Threading.DispatcherTimer; $script:NavT.Interval = [TimeSpan]::FromMilliseconds(140)
+$script:NavT = New-Object Windows.Threading.DispatcherTimer; $script:NavT.Interval = [TimeSpan]::FromMilliseconds(160)
 $script:NavT.Add_Tick({
     $script:NavT.Stop(); Reset-Stack
     try { if (-not $Search.Text.Trim()) { Build-Page $script:PendingPage } } catch { Status "Page error: $($_.Exception.Message)" }
@@ -1339,10 +1357,13 @@ function Show-Page($i) {
     if (-not $script:Ready -or $Stack.Children.Count -eq 0 -or -not (Page-Anim)) { $script:NavT.Stop(); $script:NavBusy = $false; Reset-Stack; Build-Page $i; return }
     $script:PendingPage = $i
     if ($script:NavBusy) { return }
-    $script:NavBusy = $true
-    if ($Conf.PgFade -ne $false) { $Stack.BeginAnimation([Windows.UIElement]::OpacityProperty, (Mk-Anim 1 0 130 0 $script:EzIn)) }
-    if ($Conf.PgSlide -ne $false) { $StackT.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, (Mk-Anim 0 (-10.0 * $script:NavDir) 130 0 $script:EzIn)) }
-    if ($Conf.PgZoom -eq $true) { foreach ($p in 'ScaleXProperty','ScaleYProperty') { $StackS.BeginAnimation([Windows.Media.ScaleTransform]::$p, (Mk-Anim 1 0.98 130 0 $script:EzIn)) } }
+    $script:NavBusy = $true; $dir = $script:NavDir
+    $script:NavT.Interval = [TimeSpan]::FromMilliseconds(160 * (Spd))
+    if ($Conf.PgFade -ne $false) { $Stack.BeginAnimation([Windows.UIElement]::OpacityProperty, (Mk-Anim 1 0 160 0 $script:EzIn)) }
+    if ($Conf.PgSlide -ne $false) { $StackT.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, (Mk-Anim 0 (-14.0 * $dir) 160 0 $script:EzIn)) }
+    if ($Conf.PgSide -eq $true) { $StackT.BeginAnimation([Windows.Media.TranslateTransform]::XProperty, (Mk-Anim 0 (-26.0 * $dir) 160 0 $script:EzIn)) }
+    if ($Conf.PgZoom -eq $true) { foreach ($p in 'ScaleXProperty','ScaleYProperty') { $StackS.BeginAnimation([Windows.Media.ScaleTransform]::$p, (Mk-Anim 1 0.97 160 0 $script:EzIn)) } }
+    if ($Conf.PgBlur -eq $true) { $Stack.Effect = $StackBlur; $StackBlur.BeginAnimation([Windows.Media.Effects.BlurEffect]::RadiusProperty, (Mk-Anim 0 8 160 0 $script:EzIn)) }
     $script:NavT.Start()
 }
 function Build-Page($i) {
