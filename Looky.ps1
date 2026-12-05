@@ -73,7 +73,7 @@ public class Win {
 
 try { [Win]::SetProcessDPIAware() | Out-Null } catch { }
 # ---------- config + live taskbar effect ----------
-$Conf = @{ Style = 'Default Windows'; Tint = '000000'; Opacity = 120; Page = 0; Glow = $true; Theme = 'Midnight'; Shadows = $true; Anim = $true; Scale = 1.0; Wallpaper = 'None'; GlowShift = $true; WallPath = ''; WallDim = 0.55; CAccent = '4CC2FF'; CAcc2 = 'B14CFF'; CBg1 = '141626'; CBg2 = '1E1230'; PgFade = $true; PgSlide = $true; PgZoom = $false; PgStagger = $true; Clock = $true; Clock24 = $true; AutoTrim = $true; PauseMin = $true; BulkKill = $false }
+$Conf = @{ Style = 'Default Windows'; Tint = '000000'; Opacity = 120; Page = 0; Glow = $true; Theme = 'Midnight'; Shadows = $true; Anim = $true; Scale = 1.0; Wallpaper = 'None'; GlowShift = $true; WallPath = ''; WallDim = 0.55; CAccent = '4CC2FF'; CAcc2 = 'B14CFF'; CBg1 = '141626'; CBg2 = '1E1230'; PgFade = $true; PgSlide = $true; PgZoom = $false; PgStagger = $true; Clock = $true; Clock24 = $true; AutoTrim = $true; PauseMin = $true; BulkKill = $false; RPAsked = $false }
 if (Test-Path $CfgFile) { (Get-Content $CfgFile -Raw | ConvertFrom-Json).psobject.Properties | ForEach-Object { $Conf[$_.Name] = $_.Value } }
 function Save-Conf { if ($script:NoSave) { return }; $Conf | ConvertTo-Json | Set-Content $CfgFile }
 $Themes = [ordered]@{ 'Liquid Glass Lite' = @('8FD3FF','D4A5FF','0B1A33','1D0F3A'); 'Midnight' = @('1FB6FF','A64CFF','0E1030','1F0B3D'); 'Ocean' = @('0FE6CC','3A7BFF','06202E','0B2A4A'); 'Rose' = @('FF3D7F','C23CFF','2E0F22','320D3A'); 'Emerald' = @('34F27A','0FD9C2','07261A','06322E'); 'Sunset' = @('FF7A1F','FF3D7F','331408','35101F'); 'Graphite' = @('9AA0B4','6C728A','1A1A1A','262626') }
@@ -94,6 +94,7 @@ function Apply-Style {
         default               { [Win]::Taskbar(0, 0) }
     }
 }
+$LookyVer = '1.2.0'; $LookyRepo = 'wilesvi/Looky'
 $BulkProcs = @('ms-teams','Teams','Widgets','WidgetService','PhoneExperienceHost','YourPhone','GameBar','GameBarFTServer','Copilot','Cortana','FeedbackHub','HxOutlook','Skype','SkypeApp','CCXProcess','CCLibrary','AdobeIPCBroker','AdobeCollabSync','AcrobatNotification','jusched','MicrosoftEdgeUpdate','EdgeUpdate','GoogleUpdate')
 function Stop-Bulk { $n = 0; foreach ($p in @(Get-Process -Name $BulkProcs -ErrorAction SilentlyContinue)) { try { $p.Kill(); $n++ } catch { } }; $n }
 if ($ApplyLive) {
@@ -488,7 +489,7 @@ $xamlText = @'
    <Border x:Name="SideP" Margin="12,0,6,4" CornerRadius="22" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="10,12"><DockPanel><StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,16"><Image x:Name="BrandLogo" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/><StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="Looky" FontSize="24" FontWeight="Bold" Foreground="White"/><TextBlock Text="Windows customiser" FontWeight="SemiBold" FontSize="11" Foreground="#4CC2FF"/></StackPanel></StackPanel><ListBox x:Name="Nav" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14" ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/></DockPanel></Border>
    <ScrollViewer x:Name="Scroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Stack" Margin="10,0,20,10"/></ScrollViewer>
   </Grid>
-  <Border x:Name="StatusBar" Grid.Row="2" Background="#33000000" CornerRadius="16" Margin="14,4,14,14" Padding="18,10"><Grid><TextBlock x:Name="Status" FontSize="13" Foreground="#F2F2F2" Text="Ready." TextTrimming="CharacterEllipsis" Margin="0,0,270,0"/><TextBlock x:Name="Clock" FontSize="12" Foreground="#E6FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,110,0"/><TextBlock Text="Looky v1.0.0" FontWeight="SemiBold" FontSize="12" Foreground="#4CC2FF" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+  <Border x:Name="StatusBar" Grid.Row="2" Background="#33000000" CornerRadius="16" Margin="14,4,14,14" Padding="18,10"><Grid><TextBlock x:Name="Status" FontSize="13" Foreground="#F2F2F2" Text="Ready." TextTrimming="CharacterEllipsis" Margin="0,0,270,0"/><TextBlock x:Name="Clock" FontSize="12" Foreground="#E6FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,110,0"/><TextBlock Text="Looky v1.2.0" FontWeight="SemiBold" FontSize="12" Foreground="#4CC2FF" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
  </Grid>
 </Window>
 '@
@@ -714,6 +715,9 @@ $Desc['Show clock'] = 'Shows a live clock in the bottom bar.'
 $Desc['24-hour clock'] = 'Switches the clock between 24-hour and AM/PM.'
 $Desc['Auto-trim Looky memory'] = 'While Looky is in the background it hands unused memory back to Windows every 45 seconds.'
 $Desc['Pause effects when minimised'] = 'Stops the glow and clock while Looky is minimised so it uses almost no CPU or RAM.'
+$Desc['Check for updates'] = 'Checks GitHub for a newer Looky release and opens the download page if there is one.'
+$Desc['Create restore point (admin)'] = 'Makes a Windows restore point so you can roll back system changes. Needs admin and System Protection turned on.'
+$Desc['Preview what Debloat will change'] = 'Shows exactly which apps, startup entries and services would be affected. Changes nothing.'
 function Get-Hint($title) {
     if ($Desc.ContainsKey([string]$title)) { return $Desc[[string]$title] }
     $first = ([string]$title -split '  -  ')[0]
@@ -1095,6 +1099,21 @@ Add-Opt $SE 'Zoom animation' 'PgZoom' $false 'zoom scale animation page transiti
 Add-Opt $SE 'Staggered rows' 'PgStagger' $true 'stagger cascade rows animation delay' $demo
 Add-Opt $SE 'Show clock' 'Clock' $true 'clock time date bottom bar' { Update-Clock }
 Add-Opt $SE '24-hour clock' 'Clock24' $true 'clock 24 hour am pm time format' { Update-Clock }
+$Pages[$SE] += New-Row 'Check for updates' (New-Btn 'Check' $null {
+    Status 'Checking GitHub for a newer version...'
+    Invoke-Bg { try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; (Invoke-RestMethod "https://api.github.com/repos/$($args[0])/releases/latest" -Headers @{ 'User-Agent' = 'Looky' } -TimeoutSec 10).tag_name } catch { '' } } $LookyRepo { param($r, $e)
+        $tag = [string]$r[0]
+        if (-not $tag) { Status 'Could not check for updates (no connection, or no release published yet).'; return }
+        try { $newer = [version]($tag.TrimStart('v')) -gt [version]$LookyVer } catch { $newer = $false }
+        if ($newer) { Status "Update available: $tag (you have v$LookyVer). Opening the download page..."; Start-Process "https://github.com/$LookyRepo/releases/latest" } else { Status "You are up to date (v$LookyVer)." }
+    }
+}) 'update version check github release latest'
+function Make-RestorePoint {
+    if (-not $IsAdmin) { Status 'Restore points need administrator rights. Run Looky as administrator.'; return }
+    Status 'Creating restore point...'
+    Invoke-Bg { try { Checkpoint-Computer -Description 'Looky' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop; 'ok' } catch { 'ERR: ' + $_.Exception.Message } } $null { param($r, $e)
+        $m = [string]$r[0]; if ($m -eq 'ok') { Status 'Restore point created.' } else { Status "Could not create a restore point: $($m -replace '^ERR: ', '') (System Protection may be off, or one was made in the last 24 hours.)" } }
+}
 $ScSl = New-C Slider @{ Width = 200; Minimum = 0.8; Maximum = 1.4; Value = [double]$Conf.Scale }
 $ScSl.Add_ValueChanged({ if ($script:Ready) { $Conf.Scale = [math]::Round($ScSl.Value, 2); Scale-Later; Save-Later; Status "Interface size $([int]($Conf.Scale * 100))%" } })
 $Pages[$SE] += New-Row 'Interface size' $ScSl 'scale zoom size text bigger smaller dpi'
@@ -1132,6 +1151,8 @@ $spMem.Children.Add((New-Btn 'Trim now' $null { $b = Get-SelfMB; [GC]::Collect()
 $Pages[$PF] += New-Row 'Looky memory use' $spMem 'looky memory ram usage trim size'
 Add-Opt $PF 'Auto-trim Looky memory' 'AutoTrim' $true 'auto trim memory ram idle background' $null
 Add-Opt $PF 'Pause effects when minimised' 'PauseMin' $true 'pause minimised glow clock ram cpu idle' $null
+$Pages[$PF] += New-Row 'Create restore point (admin)' (New-Btn 'Create' $null { Make-RestorePoint }) 'restore point backup safety undo system protection rollback'
+
 
 $Pages[$PF] += New-Row 'One-click boost' (New-Btn 'Boost' $null {
     Status 'Boosting...'; $script:B4 = Get-FreeRamGB
@@ -1264,7 +1285,18 @@ $Pages[$DB] += New-Row 'Remove preinstalled apps' (New-Btn 'Remove...' $null {
     Invoke-Bg { $c = 0; foreach ($n in $args[0]) { foreach ($p in @(Get-AppxPackage -Name $n -ErrorAction SilentlyContinue)) { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; $c++ } catch { } } }; $c } $AppxList { param($r, $e) if ($e) { Status "Remove failed: $e" } else { Status "Removed $($r[0]) app(s). Reinstall any from the Microsoft Store if you miss one." } }
 }) 'debloat remove uninstall preinstalled apps bloatware clipchamp solitaire news weather'
 
+$Pages[$DB] += New-Row 'Preview what Debloat will change' (New-Btn 'Preview' $null {
+    Status 'Checking what would change...'
+    $procs = @(Get-Process -Name $BulkProcs -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName } | Sort-Object -Unique)
+    $runs = @(); foreach ($rp in 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run') { $k = Get-Item $rp -ErrorAction SilentlyContinue; if ($k) { foreach ($vn in $k.GetValueNames()) { if ($vn -and ($vn -match $RunPat -or [string]$k.GetValue($vn) -match $RunPat)) { $runs += $vn } } } }
+    $svcs = @($BulkSvc | Where-Object { $o = Get-Service $_ -ErrorAction SilentlyContinue; $o -and [string]$o.StartType -ne 'Disabled' })
+    $script:PreTxt = "Running now (would be closed): $(if ($procs) { $procs -join ', ' } else { 'nothing' })`n`nStartup entries (would be removed): $(if ($runs) { $runs -join ', ' } else { 'none' })`n`nServices (would be disabled): $(if ($svcs) { $svcs -join ', ' } else { 'none' })"
+    Invoke-Bg { foreach ($n in $args[0]) { (Get-AppxPackage -Name $n -ErrorAction SilentlyContinue).Name } } $AppxList { param($r, $e)
+        $apps = @($r | Where-Object { $_ })
+        [void][Windows.MessageBox]::Show("$($script:PreTxt)`n`nInstalled apps (would be removed): $(if ($apps) { $apps -join ', ' } else { 'none' })`n`nNothing has been changed.", 'Looky - preview', 'OK', 'Information'); Status 'Preview shown. Nothing was changed.' }
+}) 'preview dry run debloat what changes'
 Splash-Msg 'Almost ready...'
+
 
 # --- navigation, search, buttons
 $Sub = @{ 'Taskbar Studio' = 'Live effects and layout'; 'Theme & Colours' = 'Modes, accents and window behaviour'; 'Start & Menus' = 'Start menu and right-click menus'; 'Explorer & Desktop' = 'Files, folders and desktop icons'; 'Presets & Profiles' = 'One-click looks and your saved setups'; 'Privacy & System' = 'Less tracking, fewer ads, handy defaults'; 'Settings' = 'Themes, shadows, size and behaviour'; 'Performance & Fixes' = 'Low RAM mode, quick boosts and repair tools'; 'Wallpaper' = 'Backgrounds for Looky and your desktop'; $GM = 'Frame-rate and latency tweaks'; $DB = 'Close and remove unneeded bulk'; 'PC Optimization' = $(if ($IsAdmin) { 'Speed, cleanup and power' } else { 'Speed, cleanup and power  -  items marked (admin) need Run as administrator' }) }
@@ -1476,6 +1508,16 @@ $w.Add_StateChanged({
     } elseif ($Conf.PauseMin -ne $false) {
         Update-Clock; $script:ClockT.Start(); if ($Conf.Glow -ne $false) { $w.FindName('Orbs').Visibility = 'Visible'; Start-GlowShift }
     }
+})
+$w.Add_ContentRendered({
+    if ($script:FirstDone) { return }; $script:FirstDone = $true
+    $w.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::ApplicationIdle, [Action]{
+        try { $bn = [int](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').CurrentBuild; if ($bn -lt 22000) { Status "Heads up: Looky is built for Windows 11 (this is build $bn). Some tweaks may not apply." } } catch { }
+        if ($IsAdmin -and -not $Conf.RPAsked) {
+            $Conf.RPAsked = $true; Save-Later
+            if ([Windows.MessageBox]::Show("Create a Windows restore point before you start changing things?`n`nYou can always do this later from Performance & Fixes.", 'Looky', 'YesNo', 'Question') -eq 'Yes') { Make-RestorePoint }
+        }
+    }) | Out-Null
 })
 Wait-Splash
 try { $w.ShowDialog() | Out-Null } catch { $script:SplashSync.Close = $true; throw }

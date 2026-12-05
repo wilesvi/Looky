@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+- Restore point button (Performance & Fixes) and a first-run offer to create one.
+- Preview what Debloat will change, without changing anything.
+- Check for updates button (Settings) using GitHub releases.
+- Warns if you are not on Windows 11.
+- Version text in the app now matches the release.
+
 ## 1.1.0
 - Responsiveness: slow actions run in the background, debounced saves and sliders, crash guard.
 - Separate Fade, Slide, Zoom and Staggered page animations; smoother tab and window-open animations.
