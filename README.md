@@ -14,7 +14,10 @@ Windows may show a SmartScreen warning because the exe is not code-signed. Choos
 ## Requirements
 
 - Windows 11 (most tweaks also work on Windows 10)
+- PowerShell 5.1 / 7+ with WPF support
 - Some options are marked **(admin)**. Run Looky as administrator to use them.
+
+See [REQUIREMENTS.md](REQUIREMENTS.md) for details.
 
 ## What's inside
 
@@ -59,6 +62,14 @@ Optional. Shows "Playing Looky" and your current page in Discord. Needs the Disc
 
 **Settings > Check for updates** looks at the latest GitHub release and opens the download page if there is a newer version.
 
+## Documentation
+
+- [Changelog](CHANGELOG.md)
+- [Release notes](RELEASE_NOTES.md)
+- [Requirements](REQUIREMENTS.md)
+- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
 ## License
 
-No license has been chosen yet. Add a `LICENSE` file to tell others how they may use the code.
+Looky is licensed under the [MIT License](LICENSE).
