@@ -19,11 +19,12 @@ jobs:
           $v = '${{ github.ref_name }}'.TrimStart('v')
           Invoke-ps2exe .\Looky.ps1 .\Looky.exe -noConsole -STA -title Looky -version $v
           $h = (Get-FileHash .\Looky.exe -Algorithm SHA256).Hash
-          "**SHA256 (Looky.exe):** ``$h``" | Out-File notes.md -Encoding utf8
+          $notes = Get-Content .\RELEASE_NOTES.md -Raw
+          $notes += "`n`n**SHA256 (Looky.exe):** ``$h``"
+          Set-Content .\notes.md $notes -Encoding utf8
       - uses: softprops/action-gh-release@v2
         with:
           files: |
             Looky.exe
             Looky.ps1
           body_path: notes.md
-          generate_release_notes: true
