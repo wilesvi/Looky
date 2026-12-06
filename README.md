@@ -2,7 +2,7 @@
 
 **Make Windows yours.** Looky is a Windows 11 customiser with a glass-style interface: taskbar effects, themes, privacy and performance tweaks, FPS and debloat tools, all in one window with instant toggles and an undo button.
 
-Version 1.2.3 - PowerShell 5.1 / 7+, WPF.
+Version 1.3.0 - PowerShell 5.1 / 7+, WPF.
 
 ## Download
 
