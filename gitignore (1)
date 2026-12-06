@@ -1,5 +1,0 @@
-# local files
-*.log
-config.json
-backup-*.json
-bloat-undo.json
