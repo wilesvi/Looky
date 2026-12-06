@@ -1,0 +1,32 @@
+# Looky local/runtime data (preserved from the existing gitignore file)
+*.log
+config.json
+backup-*.json
+bloat-undo.json
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Windows and editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Build and packaging output
+bin/
+obj/
+build/
+dist/
+out/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+secrets/
+.local/
