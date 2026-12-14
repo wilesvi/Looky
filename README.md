@@ -70,6 +70,11 @@ Optional. Shows "Playing Looky" and your current page in Discord. Needs the Disc
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 
+## Contributors
+
+- [wilesvi](https://github.com/wilesvi) — creator and maintainer
+- DeepSeek V4.1 Flash Free — AI coding assistant via [OpenCode](https://opencode.ai), helping with code, docs and automation
+
 ## License
 
 Looky is licensed under the [MIT License](LICENSE).
