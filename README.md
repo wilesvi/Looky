@@ -1,8 +1,10 @@
 # Looky
 
-**Make Windows yours.** Looky is a Windows 11 customiser with a glass-style interface: taskbar effects, themes, privacy and performance tweaks, FPS and debloat tools, all in one window with instant toggles and an undo button.
+**Make Windows yours.** Looky is a Windows 11 customiser that looks and works like Windows Settings: taskbar effects, appearance, privacy and performance tweaks, gaming and debloat tools, all in one window with instant toggles and an undo button.
 
-Version 1.3.0 - PowerShell 5.1 / 7+, WPF.
+Version 2.0.0 - PowerShell 5.1 / 7+, WPF.
+
+![Looky home page](docs/screenshots/home-dark.png)
 
 ## Download
 
@@ -15,7 +17,7 @@ Windows may show a SmartScreen warning because the exe is not code-signed. Choos
 
 - Windows 11 (most tweaks also work on Windows 10)
 - PowerShell 5.1 / 7+ with WPF support
-- Some options are marked **(admin)**. Run Looky as administrator to use them.
+- Some options carry an **Admin** badge. They are switched off until you run Looky as administrator; pages that have them show a **Restart as administrator** button.
 
 See [REQUIREMENTS.md](REQUIREMENTS.md) for details.
 
@@ -23,40 +25,41 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for details.
 
 | Page | What it does |
 |---|---|
-| Taskbar Studio | Live taskbar styles (clear, acrylic blur, fluent dark, solid tint), alignment, icon size, auto-hide, widgets and search buttons |
-| Theme & Colours | Dark mode, accent colours, title bars, transparency, snap settings |
-| Start & Menus | Classic right-click menu, Start layout, hide Recommended, Bing search off |
-| Explorer & Desktop | File extensions, hidden files, compact view, desktop icons |
-| Privacy & System | Ads, tips, suggestions and tailored experiences off |
-| PC Optimization | Instant menus, faster shutdown, power plans, temp cleanup, RAM tools, TRIM, hibernation |
-| Performance & Fixes | Low RAM mode, one-click boost, restart Explorer, rebuild icon cache, network reset, SFC / DISM, Store cache reset |
-| FPS & Gaming | Game Mode, fullscreen and windowed game optimisations, background recording off, CPU priority and network throttling tweaks, one-click FPS boost |
+| Home | Processor, memory and storage at a glance, a scan that suggests the best settings for your PC, one-click boost |
+| Taskbar | Live taskbar styles (clear, acrylic blur, fluent dark, solid tint), alignment, icon size, auto-hide, widgets and search buttons |
+| Appearance | Dark mode, accent colours, title bars, transparency, snap settings |
+| Start menu | Start layout, hide Recommended, Bing search off, classic right-click menu |
+| File Explorer | File extensions, hidden files, compact view, Quick access, desktop icons |
+| Privacy | Ads, tips, suggestions, tailored experiences and telemetry off |
+| Performance | RAM tools, temp cleanup, power plans, hibernation, instant menus, faster shutdown, TRIM |
+| Gaming | Game Mode, fullscreen and windowed game optimisations, background recording off, CPU priority and network throttling tweaks, one-click FPS boost |
+| Network | Speed test, connection info, fastest-DNS test, DNS switcher, Windows Update sharing, network reset |
 | Debloat | Remove preinstalled apps (with a preview first), close unneeded background apps and stop them starting with Windows, switch off junk services |
-| Presets & Profiles | One-click looks (Glass Minimalist, Windows 10 Classic, Snappy Performance, Frosted Glass, Minimal & Clean, Privacy Shield, Power User, Gaming Mode, Max Performance, FPS Boost) and export / import of your setup |
-| Wallpaper | Looky background wallpapers or your own image, optionally set as the Windows wallpaper |
-| Settings | Themes (Liquid Glass Lite, Midnight, Ocean, Rose, Emerald, Sunset, Graphite, Custom), animations, shadows, interface size, update check, Discord presence |
+| Repair | Fix Explorer colours, rebuild the icon cache, SFC / DISM, Store cache reset |
+| Presets | One-click looks (Glass Minimalist, Windows 10 Classic, Snappy Performance, Frosted Glass, Minimal & Clean, Privacy Shield, Power User, Gaming Mode, Max Performance, FPS Boost) and export / import of your setup |
+| Settings | Light or dark app theme, interface size, backup and restore, Discord presence, update check |
 
-Search every setting with **Ctrl+F**. Hover any row for a plain-English description in the status bar.
+Search every setting with **Ctrl+F**. Every setting has a plain-English description under its name.
 
 ## Safety
 
-- On first run Looky saves a **backup** of your current settings. **Restore Windows Defaults** (top bar) puts them back.
-- **Undo** (or Ctrl+Z) reverses your last toggle.
+- On first run Looky saves a **backup** with the exact value of every setting it can change. **Settings > Restore my backup** puts them back.
+- **Undo** (or Ctrl+Z) reverses your last toggle, back to the value it had before.
 - You can create a **system restore point** from inside Looky (admin).
 - Debloat shows a **preview** of what it will remove before it does anything.
 - Settings live in `%APPDATA%\Looky`. Errors are logged to `error.log` there.
 
 Tweaks edit Windows settings. Use them at your own risk and keep a restore point handy.
 
-## Keeping Looky light
+## Look and feel
 
-- Low RAM mode turns off glow, shadows, animations and wallpaper.
-- Looky trims its own memory, and the optional startup task keeps only one copy alive.
-- Toggle changes are debounced and heavy jobs run off the UI thread, so the window stays responsive.
+- Looky follows your Windows light or dark mode and accent colour, and uses the Mica background on Windows 11 22H2 and newer. Force Light or Dark in **Settings**.
+- The optional startup task keeps only one copy alive.
+- Saving is debounced and heavy jobs run off the UI thread, so the window stays responsive.
 
 ## Discord Rich Presence
 
-Optional. Shows "Playing Looky" and your current page in Discord. Needs the Discord desktop app running. Set your own Application ID in **Settings** if you want it under your own app.
+Optional. Shows "Playing Looky" and your current page in Discord. Needs the Discord desktop app running. Turn it off in **Settings > Integrations**.
 
 ## Updates
 

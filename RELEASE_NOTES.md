@@ -1,16 +1,28 @@
-## Looky v1.3.0
+## Looky v2.0.0
 
-Looky v1.3.0 publishes the current PowerShell application source from the `main` branch and improves how Windows releases are built and distributed.
+Looky 2.0 is a rewrite of the app with a new interface modelled on Windows 11 Settings, and a backup that restores your settings exactly.
 
-### What's included
-- The current `Looky.ps1` application source is included in the repository and as a release download.
-- GitHub Actions automatically builds `Looky.exe` from that source when the `v1.3.0` tag is published.
-- The release workflow generates a SHA-256 checksum for the executable and includes it in the release description.
-- Project documentation now includes the changelog, requirements, contribution guidance, and security policy.
+### New interface
+- Navigation on the left, settings as cards with a description under every name, and proper Windows 11 toggle switches.
+- Follows your Windows light or dark mode and accent colour, with a Mica background on Windows 11 22H2 and newer. You can force Light or Dark in **Settings**.
+- A new **Home** page shows processor, memory and storage use and the recommended actions.
+- Pages are regrouped: Home, Taskbar, Appearance, Start menu, File Explorer, Privacy, Performance, Gaming, Network, Debloat, Repair, Presets and Settings.
+- Settings that need administrator rights carry an **Admin** badge and are switched off until you press **Restart as administrator**, instead of failing when clicked.
+
+### Safer
+- The first-run backup now stores the exact value of every setting, so **Restore my backup** and **Undo** put back what was really there.
+- Restore asks before it runs and tells you which settings it could not restore.
+- A damaged settings file no longer stops Looky from starting.
+- Emptying the Recycle Bin now asks first.
+
+### Removed
+- Looky's own gradient themes, glow, wallpaper page, splash screen, page-animation and shadow options, status-bar clock and Low RAM mode. Looky now uses the Windows theme and has no decorative effects to switch off.
+
+### Upgrading
+Your settings, backups and exported setups from 1.x keep working. Presets and all 82 tweaks are unchanged.
 
 ### Downloads
-- **Looky.exe** — packaged Windows application, built by GitHub Actions.
-- **Looky.ps1** — PowerShell source, for users who prefer to run the script directly.
+- **Looky.exe** - packaged Windows application, built by GitHub Actions.
+- **Looky.ps1** - PowerShell source, for users who prefer to run the script directly.
 
-### Notes
-This release focuses on source availability and release packaging; it does not claim unverified new application features. The executable is unsigned, so Windows SmartScreen may display a warning. Only run it if you trust the source and have verified the download.
+The executable is unsigned, so Windows SmartScreen may display a warning. Only run it if you trust the source and have verified the download.
