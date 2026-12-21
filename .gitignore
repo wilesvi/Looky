@@ -30,3 +30,4 @@ out/
 !.env.example
 secrets/
 .local/
+selftest/

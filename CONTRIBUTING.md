@@ -10,6 +10,20 @@ Thanks for your interest in improving Looky.
    configuration, or unredacted logs.
 4. Test changes on Windows.
 
+## Testing
+
+Run the built-in self-test before you open a pull request:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Looky.ps1 -SelfTest .\selftest
+```
+
+It checks the tweak table, the presets and backup / restore on a scratch registry
+key, then saves a screenshot of every page in light and dark mode to that folder.
+It keeps its data in that folder too, so your own Looky settings are not touched.
+The screenshots show a placeholder PC name and the default accent colour, so they
+are safe to attach to a pull request.
+
 ## Pull requests
 
 Please include:

@@ -2,6 +2,30 @@
 
 All notable changes to Looky are documented here.
 
+## [2.0.0] - Unreleased
+
+### Changed
+- Rewrote the interface in the style of Windows 11 Settings: navigation pane, settings cards with a description under every name, toggle switches, segmented controls and an info bar.
+- Looky now follows the Windows light or dark mode and accent colour, with a Mica background on Windows 11 22H2 and newer. Light or Dark can be forced in Settings.
+- Regrouped the pages: Home, Taskbar, Appearance, Start menu, File Explorer, Privacy, Performance, Gaming, Network, Debloat, Repair, Presets, Settings. All 82 tweaks and all 10 presets are unchanged.
+- Settings that need administrator rights carry an Admin badge and are switched off when Looky is not elevated, with a Restart as administrator button on the page.
+- "Restore Windows Defaults" is now "Restore my backup" in Settings, which is what it always did. It asks before it runs.
+- Search now also matches the description of each setting.
+
+### Added
+- Home page with processor, memory and storage use.
+- `Looky.ps1 -SelfTest <folder>`: runs the built-in checks and saves a screenshot of every page, without touching your settings.
+
+### Fixed
+- The first-run backup stored only on or off for each setting. It now stores the exact registry value, so Restore and Undo put back what was really there, including values Looky would never write itself. Backups made by 1.x still restore.
+- Restore no longer hides failures: it lists the settings it could not put back (for example admin settings when Looky is not elevated).
+- A damaged `config.json` no longer stops Looky from starting.
+- Emptying the Recycle Bin now asks for confirmation.
+
+### Removed
+- Looky's own gradient themes and custom theme, animated glow, the Wallpaper page, the splash screen, page-animation and drop-shadow options, the status-bar clock, Low RAM mode and the Looky memory rows. Looky uses the Windows theme now and has no decorative effects left to switch off.
+- The Discord Application ID box (an ID already saved in `config.json` is still used).
+
 ## [1.3.0] - 2026-12-06
 
 ### Added
